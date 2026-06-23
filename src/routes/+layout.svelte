@@ -17,7 +17,10 @@
 			return;
 		}
 
-		const playReveal = pageTransition.cover(to);
+		const playReveal = pageTransition.cover({
+			fromPathname: from,
+			targetPathname: to
+		});
 		if (!playReveal) {
 			return;
 		}

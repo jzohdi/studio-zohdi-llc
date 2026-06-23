@@ -23,7 +23,7 @@ type ProjectPageCopy = {
 };
 
 /** Studio Zohdi primary brand pink, mirrored from the `--pink` token in app.css. */
-const SITE_PINK = 'hsl(318, 78%, 53%)';
+export const SITE_PINK = 'hsl(318, 78%, 53%)';
 
 const projectPageCopy: Record<ProjectPageSlug, ProjectPageCopy> = {
 	'foia-search': {
@@ -106,6 +106,26 @@ const projectPagesBySlug = new Map(projectPages.map((project) => [project.slug, 
 
 export function getProjectPage(slug: string): ProjectPage | null {
 	return projectPagesBySlug.get(slug as ProjectPageSlug) ?? null;
+}
+
+export function getProjectPageTransitionSwipeColors(slug: string): readonly [string, string] | null {
+	const project = getProjectPage(slug);
+
+	if (!project) {
+		return null;
+	}
+
+	const { primary, secondary } = project.titleHighlight;
+
+	if (primary === SITE_PINK) {
+		return [primary, secondary];
+	}
+
+	if (secondary === SITE_PINK) {
+		return [secondary, primary];
+	}
+
+	return [primary, secondary];
 }
 
 export function getProjectPageEntries(): Array<{ slug: ProjectPageSlug }> {
