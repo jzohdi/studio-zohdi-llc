@@ -20,7 +20,7 @@
 	aria-label="Project page top bar"
 >
 	<div class="project-page-topbar__intro-item" style:--project-page-topbar-intro-index={0}>
-		<a class="project-page-topbar__brand" href={resolve('/')}>Studio Zohdi</a>
+		<a class="project-page-topbar__brand" href={resolve('/work')}>Studio Zohdi</a>
 	</div>
 	<div
 		class="project-page-topbar__rule"

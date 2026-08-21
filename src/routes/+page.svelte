@@ -1,71 +1,44 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import BrandBlock from '$lib/components/home/BrandBlock.svelte';
-	import DesktopShowcase from '$lib/components/home/DesktopShowcase.svelte';
-	import MobileShowcase from '$lib/components/home/MobileShowcase.svelte';
-	import Topbar from '$lib/components/home/Topbar.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import { SITE } from '$lib/seo/site';
-	import { organizationSchema, websiteSchema } from '$lib/seo/structured-data';
-	import { featuredProjects } from '$lib/data/featured-projects';
-	import {
-		applyTheme,
-		persistTheme,
-		resolveTheme,
-		toggleTheme,
-		type ThemeName
-	} from '$lib/utils/theme';
+	import { resolve } from '$app/paths';
 
-	let theme = $state<ThemeName>('light');
-
-	onMount(() => {
-		const resolvedTheme = resolveTheme();
-		theme = resolvedTheme;
-		applyTheme(resolvedTheme);
-	});
-
-	function handleThemeToggle() {
-		theme = toggleTheme(theme);
-		applyTheme(theme);
-		persistTheme(theme);
-	}
+	// Deliberately unstyled placeholder. The real landing page is designed in
+	// "The single-screen composition" and "Entrance motion on first load";
+	// this exists only so both routes are reachable while `/work` is in place.
 </script>
 
-<Seo
-	title={SITE.defaultTitle}
-	description={SITE.description}
-	path="/"
-	type="website"
-	jsonLd={[organizationSchema(), websiteSchema()]}
-/>
+<svelte:head>
+	<title>Studio Zohdi</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
 
-<div class="home-shell">
-	<Topbar {theme} onToggle={handleThemeToggle} />
-
-	<main class="container home-main">
-		<section class="home-hero" aria-labelledby="homepage-title">
-			<BrandBlock projectCount={featuredProjects.length} />
-
-			<DesktopShowcase />
-
-			<MobileShowcase />
-		</section>
-	</main>
-</div>
+<main class="landing-placeholder">
+	<p class="landing-placeholder__note">Landing page placeholder</p>
+	<a class="landing-placeholder__link" href={resolve('/work')}>See the work →</a>
+</main>
 
 <style>
-	.home-shell {
-		min-height: 100svh;
-		position: relative;
-		padding-block: var(--page-padding-block) clamp(1.75rem, 4vw, 3rem);
-	}
-
-	.home-main {
-		padding-bottom: clamp(1.5rem, 4vw, 3.25rem);
-	}
-
-	.home-hero {
+	.landing-placeholder {
 		display: grid;
-		gap: clamp(1.25rem, 3vw, 2rem);
+		align-content: center;
+		justify-items: start;
+		gap: 1rem;
+		min-height: 100svh;
+		padding-inline: var(--page-padding-inline);
+	}
+
+	.landing-placeholder__note {
+		color: hsl(var(--muted-foreground));
+		font-family: var(--font-display);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.28em;
+		text-transform: uppercase;
+	}
+
+	.landing-placeholder__link {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 4vw, 2.25rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
 	}
 </style>
